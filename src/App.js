@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 
 // ============================================================
 // PERSISTENT STORAGE HOOK (localStorage)
@@ -591,7 +591,7 @@ function FlashcardsTab() {
   const [deckIdx, setDeckIdx] = useState(0);
   const [cardIdx, setCardIdx] = useState(0);
   const [known, setKnown] = useLocalStorage("fc_known", {});
-  const [learning, setLearning] = useLocalStorage("fc_learning", {});
+  const [, setLearning] = useLocalStorage("fc_learning", {});
 
   const deck = FLASHCARD_DECKS[deckIdx];
   const card = deck.cards[cardIdx];
